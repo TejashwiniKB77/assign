@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Interactive Calculator</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .result {
+        margin-top: 10px;
+        border: 1px solid black;
+        height: 80px;
+        width: 180px;
+        margin-left: 10px;
+        border-radius: 20px;
+        background-color: white;
+        font-size: 30px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    #container {
+        border: 2px solid black;
+        height: 380px;
+        width: 200px;
+        text-align: center;
+        margin-left: 400px;
+        margin-top: 70px;
+        border-radius: 20px;
+        background-color: dodgerblue;
+    }
+
+    button {
+        width: 45px;
+        height: 35px;
+        font-size: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        transform: translateY(-5px);
+    }
+
+    #root {
+        display: flex;
+        justify-content: space-evenly;
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .zero {
+        width: 100px;
+        height: 35px;
+        font-size: 20px;
+        border-radius: 10px;
+    }
+    footer {
+            position: absolute;
+            display: grid;
+            bottom: 15px;
+            text-align: center;
+            color: rgb(0, 0, 0);
+            margin-left:410px;
+            font-weight: bold;
+            padding: 30px;
+        }
+</style>
+
+<body>
+
+    <div id="container">
+
+        <div id="result" class="result"></div>
+
+        <!-- Buttons -->
+        <div id="root">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="appendValue('.')">.</button>
+            <button onclick="appendValue('%')">%</button>
+            <button onclick="appendValue('+')">+</button>
+        </div>
+
+        <div id="root">
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('-')">-</button>
+        </div>
+
+        <div id="root">
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('*')">*</button>
+        </div>
+
+        <div id="root">
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="calculate()">=</button>
+        </div>
+
+        <div>
+            <button onclick="appendValue('0')" class="zero">0</button>
+        </div>
+
+    </div>
+<br><br><br>
+    <footer>
+        <p id="footer-year"></p>
+    </footer>
+
+    <script>
+        alert("Welcome to My Calculator!");
+
+        let display = document.querySelector(".result");
+
+        
+        function appendValue(value) {
+            display.innerHTML += value;
+        }
+
+        
+        function clearDisplay() {
+            display.innerHTML = "";
+        }
+
+     
+        function calculate() {
+            try {
+                display.innerHTML = eval(display.innerHTML);
+            } catch {
+                display.innerHTML = "Error";
+            }
+        }
+
+        document.getElementById("footer-year").textContent =
+            `© ${new Date().getFullYear()} Tejashwini K B`;
+    </script>
+
+</body>
+
+</html>
